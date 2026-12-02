@@ -1,33 +1,51 @@
 # Geo-Academic-Toolbox
 
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-142B44.svg)](LICENSE)
+[![Pandoc + LaTeX](https://img.shields.io/badge/Pipeline-Single--Source_Publishing-1E4E79.svg)]()
+[![Journals: AGU / Elsevier / GB](https://img.shields.io/badge/Styles-AGU%20%7C%20Elsevier%20%7C%20GB--T_7714-2F3E4E.svg)]()
+
+**English** | [中文文档](#中文文档)
 
 ![Overview Architecture](assets/overview.png)
 
-**English** | [中文](#中文说明)
+> **Write once in clean LaTeX or Markdown. Compile journal-ready PDFs and double-spaced DOCX manuscripts in one command—zero broken equations, zero formatting drift.**
 
-> **Reproducible Academic Formatting Toolbox (`LaTeX` / `Markdown` → Standard Double-Spaced `DOCX`)**
+### Why Geo-Academic-Toolbox? (Before vs After)
 
-A lightweight open-source toolbox for researchers to compile LaTeX / Markdown manuscripts directly into journal-ready, double-spaced `DOCX` files with automatic citations and consistent typography—eliminating manual Word formatting errors.
+| Pain Point | Manual Word Editing | Geo-Academic-Toolbox |
+|---|---|---|
+| **Equations & Cross-Refs** | Broken OMML blocks, mismatched Figure numbers | **Automated numbering** via LaTeX/Pandoc + `citeproc` |
+| **Journal Styling** | Hours spent tweaking margins, line spacing, and CSL | Built-in **2.0x double-spaced `reference.docx`** + AGU/Elsevier/GB-T 7714 CSL |
+| **Version Control** | Binary `.docx` diffs impossible to audit | Plain-text `.tex`/`.md` source, 100% Git-friendly |
 
 ### Quick Start
 ```bash
-pandoc main.md --citeproc --bibliography=refs.bib \
-  --reference-doc=latex_docx/reference.docx -o manuscript_double_spaced.docx
+cd latex_docx
+pandoc manuscript.md --citeproc --bibliography=refs.bib   --reference-doc=reference.docx -o manuscript_double_spaced.docx
 ```
 
 ---
 
-## 中文说明
+## 中文文档
 
-> **面向科研人员的轻量学术排版工具箱（LaTeX / Markdown → 标准两倍行距 DOCX）**
+> **科研人告别手工调 Word：一份干净的 LaTeX / Markdown 源码，一键编出符合国际期刊规范的两倍行距 DOCX 与 PDF。**
 
-一键将 LaTeX / Markdown 源码编译为符合国际期刊投稿规范的**两倍行距 DOCX**（自动编号公式、图号与参考文献），彻底告别手工改 Word 导致的格式错乱。
+### 核心包含
+- `latex_docx/reference.docx`：预置学术排版样式的 Word 参考模板；
+- `latex_docx/csl/`：内置 **AGU**、**Elsevier Harvard** 与 **中国国标 GB/T 7714-2015** 参考文献样式；
+- `latex_docx/md2docx_pandoc.sh` & `pre_docx.py`：一键预处理与编译脚本，彻底杜绝手工改稿导致的公式截断、图号错乱与格式漂移。
 
 ---
 
-## License & Commercial Use / 协议与商业授权
+## Ecosystem / 配套开源生态
 
-- **Open Source (AGPL-3.0)**: Free for academic, personal, and open-source use under **GNU AGPL v3.0**. Any modified version or network service deployment must also be open-sourced under AGPL-3.0.
-- **Commercial License**: If your company/organization wishes to use this project in a **closed-source / proprietary** product or requires **custom deployment & consulting**, please open a GitHub Issue or contact the author for a commercial license.
-- **开源协议（AGPL-3.0）**：个人学习、科研及开源项目可免费使用；任何修改、二次分发或作为网络服务部署，均须同样按 AGPL-3.0 开源。
-- **商业闭源授权**：企业或机构如需**闭源商用、私有化部署或定制开发**，请通过 GitHub Issue 或作者主页联系获取商业授权。
+| Repository | Role | Positioning |
+|---|---|---|
+| **[Research-Agent-Hub](https://github.com/ptx1834375815/Research-Agent-Hub)** | Multi-Agent Research OS | 4-layer LLM orchestrator (`tmux` + `aoe` + Feishu + Failover) |
+| **[Voice-LifeCoach](https://github.com/ptx1834375815/Voice-LifeCoach)** | Digital Secretary (数字秘书) | 24/7 voice capture → personal `History` → 30-min proactive coaching |
+| **[Geo-Academic-Toolbox](https://github.com/ptx1834375815/Geo-Academic-Toolbox)** | Publishing Pipeline | Single-source `LaTeX/Markdown → Double-Spaced DOCX & PDF` |
+
+## License & Commercial Use / 开源协议与商业授权
+
+- **Open Source (`AGPL-3.0-only`)**: Free for academic, personal, and open-source use. Any modified version or network service deployment must also be open-sourced under AGPL-3.0.
+- **Commercial License**: For closed-source commercial use, private deployment, or enterprise consulting, please open a GitHub Issue to request a commercial license.
